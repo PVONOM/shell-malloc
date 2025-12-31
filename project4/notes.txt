@@ -1,0 +1,5 @@
+the parser, the executor, and shell subsystems 
+
+- the parser parses the shit and makes command table 
+- executor for each command in the array it will create a new process. it also creates pipes to communicate the output of one process to the input of another
+- shell subsystems are environment variables, wildcards ,

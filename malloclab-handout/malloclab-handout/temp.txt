@@ -1,0 +1,19 @@
+Stage 1 - By end of week 1 (earlier highly recommended)
+
+The first (actual) phase will be our least performant implementation. It will be very naive
+and not use an explicit free list. That is, we only use the
+ BlockInfo_t metadata (size and prev) and ignore FreeBlockInfo_t altogether.
+  Do not worry about the free list just yet.
+
+Also, do not worry about split or coalesce either. Not doing these makes
+ the memory manager very inefficient, but it will still give a correct answer.
+
+For this, when you allocate you only need to exhaustively find a block using 
+search_list and then, if you cannot find one, request more space to create
+ a free block of the exact size you need. Initialize the block, and manage your 
+ malloc information (tail?).
+
+When you have such a block, you can then allocate it (adjust the size field such
+ that it is considered ‘allocated’).
+
+Your mm_free implementation can just… mark it free again. How would we do that?
